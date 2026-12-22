@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Transitive RPS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="header">
+            <h1>Non-Transitive RPS</h1>
+            <div class="header-actions">
+                <button id="settings-button" type="button" class="btn">Edit moves (3)</button>
+                <button id="new-round-button" type="button" class="btn">New round</button>
+            </div>
+        </header>
+
+        <div class="kv-row hmac-bar">
+            <span class="kv-label">HMAC</span>
+            <code id="hmac-value" class="mono">Loading...</code>
+            <button id="copy-hmac-button" type="button" class="btn btn-sm">Copy</button>
+        </div>
+
+        <p id="rule-hint" class="hint-line">Pick a move. Hover any button to preview what it beats.</p>
+
+        <div id="moves-grid" class="moves-grid"></div>
+        <p id="game-error" class="error-line hidden"></p>
+
+        <section id="result-section" class="result-block hidden">
+            <div class="result-top">
+                <p id="outcome-summary" class="outcome-summary"></p>
+                <button id="result-next-button" type="button" class="btn btn-primary">Play again</button>
+            </div>
+
+            <div class="kv-row">
+                <span class="kv-label">Key</span>
+                <code id="secret-key-value" class="mono"></code>
+                <button id="copy-key-button" type="button" class="btn btn-sm">Copy</button>
+            </div>
+
+            <details id="verifier-details" class="verifier-details">
+                <summary>
+                    <span id="verify-status" class="verify-status"></span>
+                    <span class="toggle-hint">inspect / test</span>
+                </summary>
+                <div class="verifier-body">
+                    <label class="field">
+                        <span>Key (hex)</span>
+                        <input id="verify-key-input" type="text" spellcheck="false" autocomplete="off">
+                    </label>
+                    <label class="field">
+                        <span>Computer move</span>
+                        <input id="verify-move-input" type="text" spellcheck="false" autocomplete="off">
+                    </label>
+                    <div class="field">
+                        <span>Computed HMAC</span>
+                        <code id="calculated-hmac-value" class="mono mono-box"></code>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <details class="assistant-details">
+            <summary>Rules assistant</summary>
+            <div class="assistant-body">
+                <div id="assistant-quick-list" class="quick-links"></div>
+                <form id="assistant-form" class="assistant-form">
+                    <input id="assistant-input" type="text" maxlength="500" placeholder="Ask about matchups or odds..." autocomplete="off">
+                    <button id="assistant-submit-button" type="submit" class="btn btn-primary">Ask</button>
+                </form>
+                <div id="assistant-messages" class="assistant-log hidden"></div>
+            </div>
+        </details>
+    </main>
+
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="settings-title">Moves</h2>
+                <button id="close-settings-button" type="button" class="btn btn-sm">Close</button>
+            </div>
+            <p class="modal-note">
+                Odd number of moves (3–51). Drag to reorder; each loses to the next half and beats the rest.
+            </p>
+            <div class="settings-toolbar">
+                <button id="add-move-button" type="button" class="btn btn-sm">+ Add move</button>
+                <button id="reset-moves-button" type="button" class="btn btn-sm">Reset</button>
+            </div>
+            <ul id="settings-moves-list" class="settings-list"></ul>
+            <p id="settings-status" class="settings-status"></p>
+            <div class="modal-footer">
+                <button id="cancel-settings-button" type="button" class="btn">Cancel</button>
+                <button id="save-settings-button" type="button" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
